@@ -32,4 +32,14 @@ export class BookingsService {
     booking.startsAt = dto.startsAt;
     return booking;
   }
+
+  /**
+   * Soft-cancel: the booking stays, with status "cancelled", so its history is kept.
+   * Cancelling a booking that is already cancelled returns it unchanged.
+   */
+  cancel(id: string): Booking {
+    const booking = this.findOne(id);
+    booking.status = 'cancelled';
+    return booking;
+  }
 }

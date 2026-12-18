@@ -23,4 +23,16 @@ describe('BookingsService', () => {
   it('throws when the booking does not exist', () => {
     expect(() => service.findOne('missing')).toThrow(NotFoundException);
   });
+
+  it('cancels a booking but keeps it', () => {
+    const { id } = service.create({ customerName: 'Nimal', startsAt: '2027-01-10T09:00:00Z' });
+    expect(service.cancel(id).status).toBe('cancelled');
+    expect(service.findOne(id).status).toBe('cancelled');
+  });
+
+  it('cancelling twice is safe', () => {
+    const { id } = service.create({ customerName: 'Nimal', startsAt: '2027-01-10T09:00:00Z' });
+    service.cancel(id);
+    expect(service.cancel(id).status).toBe('cancelled');
+  });
 });
