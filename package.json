@@ -2,7 +2,8 @@
   "name": "booking-api",
   "version": "0.1.0",
   "private": true,
-  "description": "Small demo booking API for the Steroids for Your Vibe Coding video",
+  "description": "Demo booking API for the Steroids for Your Vibe Coding video",
+  "license": "MIT",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "start": "ts-node src/main.ts",
